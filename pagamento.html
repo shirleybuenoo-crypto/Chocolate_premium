@@ -274,7 +274,13 @@
     }).then(function (resposta) {
       if (!resposta.ok) { throw new Error("falha no envio"); }
       return resposta.json();
-    }).then(function () {
+    }).then(function (dados) {
+      if (!dados || (dados.success !== "true" && dados.success !== true)) {
+        botao.disabled = false;
+        botao.textContent = "Já paguei, quero meu kit";
+        mostrarAviso("Ops, seu pedido ainda não foi registrado. Aguarde alguns minutos e toque no botão de novo para tentar outra vez. Seus dados continuam preenchidos aqui e o seu pagamento está guardado no comprovante, pode ficar tranquila.");
+        return;
+      }
       // Compra registrada: a cliente pagou e pediu o kit.
       dispararEventoPixel("track", "Purchase", {
         content_name: "Chocolate Premium SB",
