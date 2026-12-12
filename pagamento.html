@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pagamento · Chocolate Premium SB</title>
+<meta name="description" content="Finalize sua inscrição no Chocolate Premium SB por R$ 19,90. Pague por Pix ou cartão e receba tudo no seu email em até 48 horas após a confirmação.">
+<meta name="robots" content="noindex">
+
+<!-- ============================================================
+     PIXEL DO META: funil de rastreamento
+     Para ativar: crie o pixel/dataset no Gerenciador de Eventos
+     e cole o ID dele entre as aspas da constante PIXEL_ID logo
+     abaixo. Enquanto estiver vazia, nenhum evento dispara e a
+     página funciona normalmente. Não precisa mexer em mais nada:
+     todos os eventos do funil já estão ligados nesta página.
+     ============================================================ -->
+<script>
+  const PIXEL_ID = "";
+
+  // Dispara um evento do pixel só se o ID estiver preenchido.
+  function dispararEventoPixel(tipo, evento, parametros) {
+    if (!PIXEL_ID || !window.fbq) { return; }
+    fbq(tipo, evento, parametros || {});
+  }
+
+  if (PIXEL_ID) {
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+    n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+    document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq("init", PIXEL_ID);
+    fbq("track", "PageView");
+  }
+</script>
+
+<style>
+  :root{
+    --marrom:#2b1608; --marrom2:#4a2410; --chocolate:#6b3410;
+    --creme:#fff7ec; --creme2:#f7e8d3; --dourado:#c9973f; --dourado2:#e8c476;
+    --texto:#3a2412; --verde:#1f9d55;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--creme);color:var(--texto);line-height:1.55}
+  img{max-width:100%;display:block}
+  .wrap{max-width:680px;margin:0 auto;padding:0 20px}
+  section{padding:36px 0}
+  h1{font-size:1.9rem;line-height:1.18;color:#fff}
+  h2{font-size:1.45rem;line-height:1.25;color:var(--marrom);margin-bottom:12px}
+  p{margin-bottom:14px;font-size:1.05rem}
+  .topo{background:linear-gradient(160deg,var(--marrom) 0%,var(--marrom2) 55%,var(--chocolate) 100%);color:#fff;text-align:center;padding:44px 0 36px}
+  .topo .kicker{letter-spacing:.14em;text-transform:uppercase;font-size:.78rem;color:var(--dourado2);font-weight:700;margin-bottom:12px}
+  .topo .sub{color:#f3e2c7;font-size:1.08rem;margin:14px auto 0;max-width:520px}
+  .cartao{background:#fff;border:1px solid #ecd9ba;border-radius:18px;padding:24px 20px;box-shadow:0 10px 26px rgba(74,36,16,.12);margin-bottom:22px}
+  .preco-de{font-size:1.1rem;color:var(--marrom2)}
+  .preco-de s{color:#b91c1c}
+  .preco{font-size:2.7rem;font-weight:900;color:var(--marrom);line-height:1.05;margin:4px 0 14px}
+  .lista{list-style:none;margin:6px 0 4px}
+  .lista li{padding:10px 14px 10px 42px;position:relative;background:var(--creme);border:1px solid #ecd9ba;border-radius:12px;margin-bottom:9px;font-size:1.02rem}
+  .lista li::before{content:"✓";position:absolute;left:13px;top:8px;color:var(--verde);font-weight:900;font-size:1.15rem}
+  .passo{display:inline-block;background:var(--dourado);color:#fff;font-weight:800;font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:4px 14px;margin-bottom:12px}
+  .qr-box{max-width:300px;margin:6px auto 16px;background:#fff;border:2px solid var(--dourado2);border-radius:16px;padding:14px}
+  .qr-box img{width:100%;height:auto}
+  .codigo{background:var(--creme);border:1px dashed var(--dourado);border-radius:12px;padding:12px 14px;font-size:.86rem;word-break:break-all;margin-bottom:12px;color:var(--marrom2)}
+  .rotulo{font-weight:700;color:var(--marrom);margin-bottom:6px;font-size:1rem}
+  .botao{display:block;width:100%;max-width:520px;margin:0 auto;background:linear-gradient(180deg,#27b463,var(--verde));color:#fff;text-decoration:none;font-weight:800;font-size:1.1rem;text-align:center;padding:17px 16px;border-radius:14px;box-shadow:0 10px 24px rgba(31,157,85,.35);text-transform:uppercase;letter-spacing:.02em;border:0;cursor:pointer;font-family:inherit}
+  .botao:active{transform:scale(.99)}
+  .botao-copiar{background:linear-gradient(180deg,var(--chocolate),var(--marrom2));box-shadow:0 8px 20px rgba(74,36,16,.3);font-size:1rem;padding:14px 16px;margin-bottom:18px}
+  .botao-cartao{background:linear-gradient(180deg,var(--dourado),#a87c2a);box-shadow:0 10px 24px rgba(201,151,63,.4)}
+  .ou{text-align:center;color:var(--marrom2);font-weight:700;margin:4px 0 22px}
+  label{display:block;font-weight:700;color:var(--marrom);margin:14px 0 6px}
+  input,select{width:100%;padding:14px;font-size:1.05rem;border:1.5px solid #e3c896;border-radius:12px;background:#fff;color:var(--texto);font-family:inherit}
+  input:focus,select:focus{outline:2px solid var(--dourado2);border-color:var(--dourado)}
+  .aviso{background:var(--creme2);border:1px solid var(--dourado2);border-radius:12px;padding:14px 16px;margin-top:16px;font-size:1rem;display:none}
+  .aviso.mostrar{display:block}
+  .sucesso{background:#eaf7ee;border:2px solid var(--verde);border-radius:14px;padding:20px 18px;margin-top:18px;display:none}
+  .sucesso.mostrar{display:block}
+  .sucesso h3{color:#146c3a;font-size:1.25rem;margin-bottom:10px}
+  .sucesso p{margin-bottom:10px}
+  .sucesso .garantia{font-weight:800;color:var(--marrom)}
+  .entrega{background:var(--marrom);color:#fff;border-radius:18px;padding:24px 20px;text-align:center}
+  .entrega b{color:var(--dourado2)}
+  footer{background:var(--marrom);color:#d9c39c;text-align:center;padding:28px 20px;font-size:.92rem;margin-top:10px}
+  footer p{margin-bottom:8px;font-size:.92rem}
+  @media (min-width:720px){ h1{font-size:2.4rem} section{padding:48px 0} }
+</style>
+</head>
+<body>
+
+<!-- TOPO -->
+<header class="topo">
+  <div class="wrap">
+    <p class="kicker">Chocolate Premium SB</p>
+    <h1>Você está a um passo de começar</h1>
+    <p class="sub">Escolha como pagar: Pix ou cartão. Depois preencha o formulário aqui embaixo para receber seu material no email.</p>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+
+    <!-- RESUMO DO PEDIDO -->
+    <div class="cartao">
+      <h2>Resumo do seu pedido</h2>
+      <p class="preco-de">De <s>R$ 29,90</s> por apenas</p>
+      <p class="preco">R$ 19,90</p>
+      <p><b>Chocolate Premium SB, curso completo.</b> Você recebe:</p>
+      <ul class="lista">
+        <li>Vídeo-aula do passo a passo base, que serve para todas as receitas</li>
+        <li>10 apostilas completas com ingredientes e quantidades</li>
+        <li>Calculadora completa, com lista de compras, faturamento, perdas e ganhos</li>
+        <li>Certificado de Mestre Confeiteira com o seu nome</li>
+      </ul>
+    </div>
+
+    <!-- PIX -->
+    <div class="cartao">
+      <span class="passo">Opção 1 · Pix</span>
+      <h2>Pague por Pix, R$ 19,90</h2>
+      <p>Abra o aplicativo do seu banco, escolha pagar com Pix e aponte a câmera para o QR code:</p>
+      <div class="qr-box">
+        <img src="assets/qr-pix.png" alt="QR code Pix de R$ 19,90 para Chocolate Premium SB" width="640" height="640">
+      </div>
+      <p class="rotulo">Ou copie o código Pix e cole no seu banco:</p>
+      <div class="codigo" id="codigo-pix">00020126360014br.gov.bcb.pix011465126925000129520400005303986540519.905802BR5920CHOCOLATE PREMIUM SB6013LAURO FREITAS62070503***63043641</div>
+      <button class="botao botao-copiar" type="button" data-copiar="codigo-pix">Copiar código Pix</button>
+      <p class="rotulo">Prefere digitar a chave? Chave Pix (CNPJ):</p>
+      <div class="codigo" id="chave-pix">65.126.925/0001-29</div>
+      <button class="botao botao-copiar" type="button" data-copiar="chave-pix">Copiar chave Pix</button>
+      <p>Confira o valor de <b>R$ 19,90</b> antes de confirmar no seu banco e guarde o comprovante.</p>
+    </div>
+
+    <p class="ou">ou</p>
+
+    <!-- CARTÃO -->
+    <div class="cartao">
+      <span class="passo">Opção 2 · Cartão</span>
+      <h2>Pague no cartão de crédito</h2>
+      <p>Toque no botão abaixo para pagar com segurança na página da SumUp:</p>
+      <a class="botao botao-cartao" id="botao-cartao" href="https://pay.sumup.com/b2c/X1UU49FEXQ" target="_blank" rel="noopener">Pagar no cartão</a>
+    </div>
+
+    <!-- DEPOIS DO PAGAMENTO -->
+    <div class="cartao">
+      <span class="passo">Depois de pagar</span>
+      <h2>Já pagou? Peça seu material</h2>
+      <p>Preencha seu nome, o email onde quer receber o curso e como você pagou. A gente confirma o pagamento e envia tudo para o seu email em até 48 horas. Guarde o comprovante com carinho, por segurança.</p>
+      <form id="form-ja-paguei" action="https://formsubmit.co/oneub.educacao@gmail.com" method="POST">
+        <input type="hidden" name="_subject" value="Nova compra Chocolate Premium SB">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="produto" value="Chocolate Premium SB">
+        <input type="hidden" name="valor" value="R$ 19,90">
+        <label for="campo-nome">Seu nome completo</label>
+        <input id="campo-nome" name="nome" type="text" autocomplete="name" placeholder="Ex.: Maria da Silva" required>
+        <label for="campo-email">Seu melhor email</label>
+        <input id="campo-email" name="email" type="email" autocomplete="email" placeholder="Ex.: maria@email.com" required>
+        <label for="campo-forma">Como você pagou?</label>
+        <select id="campo-forma" name="forma_de_pagamento" required>
+          <option value="">Selecione</option>
+          <option value="Pix">Pix</option>
+          <option value="Cartão de crédito">Cartão de crédito</option>
+        </select>
+        <p style="margin-top:20px"><button class="botao" type="submit" id="botao-ja-paguei">Já paguei, quero meu kit</button></p>
+      </form>
+      <div class="aviso" id="aviso" role="alert"></div>
+      <div class="sucesso" id="sucesso" role="status">
+        <h3>Recebido, obrigada pela confiança!</h3>
+        <p id="sucesso-texto">Sua compra é segura e o seu pedido já chegou para a gente.</p>
+        <p class="garantia">Você recebe o material completo no seu email em até 48 horas após a confirmação do pagamento. Se não receber em até 48 horas, devolvemos o seu dinheiro.</p>
+        <p style="margin-bottom:0">Confira também a caixa de spam ou promoções do seu email e guarde o comprovante do pagamento.</p>
+      </div>
+    </div>
+
+    <div class="entrega">
+      <p style="margin:0"><b>Entrega por email:</b> em até 48 horas após a confirmação do pagamento, você recebe tudo no seu email, o curso completo para assistir e baixar quando quiser. <b>Se não receber em até 48 horas, devolvemos o seu dinheiro.</b></p>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <p>Compra segura · Pagamento por Pix ou cartão</p>
+  <p>Garantia de 7 dias conforme o Código de Defesa do Consumidor.</p>
+  <p>Entrega por email em até 48 horas após a confirmação do pagamento. Se não receber o material em até 48 horas no seu email, devolvemos o seu dinheiro.</p>
+  <p>Chocolate Premium SB</p>
+</footer>
+
+<script>
+  // Funil do pixel: registra a forma de pagamento escolhida.
+  function dispararFormaPagamento(forma) {
+    dispararEventoPixel("track", "AddPaymentInfo", {
+      content_name: "Chocolate Premium SB",
+      value: 19.90,
+      currency: "BRL",
+      forma_pagamento: forma
+    });
+  }
+
+  // Botões de copiar (código Pix e chave Pix).
+  document.querySelectorAll("[data-copiar]").forEach(function (botao) {
+    botao.addEventListener("click", function () {
+      dispararFormaPagamento("pix");
+      var texto = document.getElementById(botao.getAttribute("data-copiar")).textContent.trim();
+      var original = botao.textContent;
+      function confirmar() {
+        botao.textContent = "Copiado! Agora cole no seu banco";
+        setTimeout(function () { botao.textContent = original; }, 3000);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(texto).then(confirmar).catch(function () {
+          copiarReserva(texto, confirmar);
+        });
+      } else {
+        copiarReserva(texto, confirmar);
+      }
+    });
+  });
+
+  function copiarReserva(texto, confirmar) {
+    var area = document.createElement("textarea");
+    area.value = texto;
+    area.style.position = "fixed";
+    area.style.opacity = "0";
+    document.body.appendChild(area);
+    area.select();
+    try { document.execCommand("copy"); confirmar(); } catch (e) {}
+    document.body.removeChild(area);
+  }
+
+  // Botão do cartão.
+  document.getElementById("botao-cartao").addEventListener("click", function () {
+    dispararFormaPagamento("cartao");
+  });
+
+  // Formulário "Já paguei": envia nome, email e forma de pagamento
+  // para o email da loja, sem tirar a cliente desta página.
+  document.getElementById("form-ja-paguei").addEventListener("submit", function (evento) {
+    evento.preventDefault();
+    var nome = document.getElementById("campo-nome").value.trim();
+    var email = document.getElementById("campo-email").value.trim();
+    var forma = document.getElementById("campo-forma").value;
+    var aviso = document.getElementById("aviso");
+    var botao = document.getElementById("botao-ja-paguei");
+    var emailValido = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+    function mostrarAviso(texto) {
+      aviso.textContent = texto;
+      aviso.classList.add("mostrar");
+    }
+
+    if (!nome || !emailValido || !forma) {
+      mostrarAviso("Preencha seu nome completo, um email válido e como você pagou, para a gente saber para onde enviar o material.");
+      return;
+    }
+
+    aviso.classList.remove("mostrar");
+    botao.disabled = true;
+    botao.textContent = "Enviando...";
+
+    fetch("https://formsubmit.co/ajax/oneub.educacao@gmail.com", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify({
+        _subject: "Nova compra Chocolate Premium SB",
+        _template: "table",
+        nome: nome,
+        email: email,
+        forma_de_pagamento: forma,
+        produto: "Chocolate Premium SB",
+        valor: "R$ 19,90"
+      })
+    }).then(function (resposta) {
+      if (!resposta.ok) { throw new Error("falha no envio"); }
+      return resposta.json();
+    }).then(function () {
+      // Compra registrada: a cliente pagou e pediu o kit.
+      dispararEventoPixel("track", "Purchase", {
+        content_name: "Chocolate Premium SB",
+        value: 19.90,
+        currency: "BRL",
+        forma_pagamento: forma === "Pix" ? "pix" : "cartao"
+      });
+      document.getElementById("form-ja-paguei").style.display = "none";
+      document.getElementById("sucesso-texto").textContent =
+        "Pronto, " + nome.split(" ")[0] + "! Sua compra é segura e o seu pedido já chegou para a gente. Assim que o pagamento for confirmado, enviamos tudo para o email " + email + ".";
+      var sucesso = document.getElementById("sucesso");
+      sucesso.classList.add("mostrar");
+      sucesso.scrollIntoView({ behavior: "smooth", block: "center" });
+    }).catch(function () {
+      botao.disabled = false;
+      botao.textContent = "Já paguei, quero meu kit";
+      mostrarAviso("Ops, o envio não completou agora. Confira sua internet e toque no botão de novo para tentar outra vez. Seus dados continuam preenchidos aqui e o seu pagamento está guardado no comprovante, pode ficar tranquila.");
+    });
+  });
+</script>
+</body>
+</html>
