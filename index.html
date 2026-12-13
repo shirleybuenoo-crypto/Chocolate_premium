@@ -137,7 +137,7 @@
   .depo-card{background:var(--creme);border-radius:24px;overflow:hidden;box-shadow:0 16px 36px rgba(74,36,16,.14);margin-bottom:20px}
   .depo-video{position:relative;max-width:340px;margin:0 auto;background:linear-gradient(160deg,var(--chocolate),var(--marrom))}
   .depo-video video{width:100%;aspect-ratio:9/13;object-fit:cover;background:transparent}
-  .depo-fallback{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:#fff;text-align:center;padding:24px}
+  .depo-fallback{position:absolute;inset:0;display:none;pointer-events:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:#fff;text-align:center;padding:24px}
   .depo-video.sem-video .depo-fallback{display:flex}
   .depo-fallback .play{width:74px;height:74px;border-radius:50%;background:rgba(255,255,255,.92);color:var(--laranja);display:flex;align-items:center;justify-content:center;font-size:30px;padding-left:6px;box-shadow:0 12px 28px rgba(0,0,0,.35)}
   .depo-fallback b{font-family:Nunito,Inter,sans-serif;font-size:19px}
@@ -234,6 +234,11 @@
     .item .corpo{flex:1;display:flex;flex-direction:column;justify-content:center}
     .gal-grid{grid-template-columns:repeat(3,1fr)}
   }
+
+  .play-grande{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:transparent;border:0;cursor:pointer;z-index:3;padding:0}
+  .play-grande span{width:78px;height:78px;border-radius:50%;background:rgba(232,80,47,.95);color:#fff;display:flex;align-items:center;justify-content:center;font-size:32px;padding-left:6px;box-shadow:0 14px 34px rgba(0,0,0,.45)}
+  .play-grande.carregando span{font-size:15px;padding-left:0;font-family:Nunito,Inter,sans-serif;font-weight:900}
+  .depo-video,.video-box{position:relative}
 </style>
 </head>
 <body>
@@ -669,18 +674,6 @@
     conferirRolagem();
   })();
 
-  // Depoimentos em vídeo: se o arquivo ainda não estiver no ar,
-  // mostra o cartão visual no lugar do player quebrado.
-  document.querySelectorAll(".depo-video").forEach(function (caixa) {
-    var video = caixa.querySelector("video");
-    function semVideo() { caixa.classList.add("sem-video"); }
-    var capa = new Image();
-    capa.onerror = semVideo;
-    capa.src = video.getAttribute("poster");
-    video.addEventListener("error", semVideo, true);
-    var fonte = video.querySelector("source");
-    if (fonte) { fonte.addEventListener("error", semVideo); }
-  });
 
   // Contagem regressiva da promoção de 30 minutos.
   (function () {
@@ -698,21 +691,57 @@
   })();
 </script>
 <script>
-document.querySelectorAll('source[data-video]').forEach(function(s){
- var v=s.parentElement, key=s.dataset.video, started=false;
- function load(){ if(started) return; started=true;
-  fetch('videos/'+key+'.json').then(r=>r.json()).then(function(m){
-   return Promise.all(m.parts.map(p=>fetch('videos/'+p).then(r=>r.text())));
-  }).then(function(chunks){
-   var b64=chunks.join(''), bin=atob(b64), bytes=new Uint8Array(bin.length);
-   for(var i=0;i<bin.length;i++) bytes[i]=bin.charCodeAt(i);
-   v.src=URL.createObjectURL(new Blob([bytes],{type:'video/mp4'})); v.load();
-  }).catch(function(){ started=false; });
- }
- v.addEventListener('play',function(){ if(!v.src){ load(); } });
- v.addEventListener('click',load);
- if('IntersectionObserver' in window){ new IntersectionObserver(function(e){ if(e[0].isIntersecting) load(); },{rootMargin:'400px'}).observe(v); }
-});
+(function(){
+  var fila=[], carregando=false;
+  function baixar(url,tent){
+    return fetch(url).then(function(r){ if(!r.ok) throw new Error(r.status); return r; })
+      .catch(function(e){ if(tent<2) return baixar(url,tent+1); throw e; });
+  }
+  document.querySelectorAll('source[data-video]').forEach(function(s){
+    var v=s.parentElement, key=s.dataset.video, estado='idle', promessa=null;
+    var caixa=v.closest('.depo-video')||v.closest('.video-box');
+    if(caixa) caixa.classList.remove('sem-video');
+    var botao=document.createElement('button');
+    botao.type='button'; botao.className='play-grande'; botao.setAttribute('aria-label','Assistir ao vídeo');
+    botao.innerHTML='<span>▶</span>';
+    if(caixa) caixa.appendChild(botao);
+    function carregar(){
+      if(promessa) return promessa;
+      estado='loading';
+      promessa=baixar('videos/'+key+'.json',0).then(function(r){return r.json();})
+      .then(function(m){ return Promise.all(m.parts.map(function(p){ return baixar('videos/'+p,0).then(function(r){return r.text();}); })); })
+      .then(function(chunks){
+        var b64=chunks.join(''), bin=atob(b64), bytes=new Uint8Array(bin.length);
+        for(var i=0;i<bin.length;i++) bytes[i]=bin.charCodeAt(i);
+        v.src=URL.createObjectURL(new Blob([bytes],{type:'video/mp4'}));
+        v.load(); estado='ready';
+      }).catch(function(){ estado='idle'; promessa=null; });
+      return promessa;
+    }
+    function tocar(){
+      botao.classList.add('carregando'); botao.innerHTML='<span>...</span>';
+      carregar().then(function(){
+        v.muted=false;
+        var p=v.play();
+        if(p&&p.catch) p.catch(function(){ botao.style.display='flex'; botao.classList.remove('carregando'); botao.innerHTML='<span>▶</span>'; });
+      });
+    }
+    botao.addEventListener('click',tocar);
+    v.addEventListener('play',function(){ botao.style.display='none'; });
+    v.addEventListener('pause',function(){ if(!v.ended){ botao.style.display='flex'; botao.classList.remove('carregando'); botao.innerHTML='<span>▶</span>'; } });
+    v.addEventListener('ended',function(){ botao.style.display='flex'; botao.innerHTML='<span>▶</span>'; });
+    // Pré-carrega quando o vídeo se aproxima da tela, um de cada vez.
+    function enfileirar(){ fila.push(carregar); processar(); }
+    function processar(){
+      if(carregando||!fila.length) return;
+      carregando=true;
+      fila.shift()().then(function(){ carregando=false; processar(); });
+    }
+    if('IntersectionObserver' in window){
+      new IntersectionObserver(function(e,obs){ if(e[0].isIntersecting){ enfileirar(); obs.disconnect(); } },{rootMargin:'900px'}).observe(v);
+    } else { enfileirar(); }
+  });
+})();
 </script>
 </body>
 </html>
