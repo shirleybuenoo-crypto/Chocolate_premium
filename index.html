@@ -731,14 +731,14 @@
     v.addEventListener('pause',function(){ if(!v.ended){ botao.style.display='flex'; botao.classList.remove('carregando'); botao.innerHTML='<span>▶</span>'; } });
     v.addEventListener('ended',function(){ botao.style.display='flex'; botao.innerHTML='<span>▶</span>'; });
     // Pré-carrega quando o vídeo se aproxima da tela, um de cada vez.
-    function enfileirar(){ fila.push(carregar); processar(); }
+    function enfileirar(){ carregar(); }
     function processar(){
       if(carregando||!fila.length) return;
       carregando=true;
       fila.shift()().then(function(){ carregando=false; processar(); });
     }
     if('IntersectionObserver' in window){
-      new IntersectionObserver(function(e,obs){ if(e[0].isIntersecting){ enfileirar(); obs.disconnect(); } },{rootMargin:'900px'}).observe(v);
+      new IntersectionObserver(function(e,obs){ if(e[0].isIntersecting){ enfileirar(); obs.disconnect(); } },{rootMargin:'500px'}).observe(v);
     } else { enfileirar(); }
   });
 })();
